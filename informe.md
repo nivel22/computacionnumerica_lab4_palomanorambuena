@@ -147,7 +147,9 @@ $$t=\frac{-1649.61\pm\sqrt{1649.61^2-4(-989.925)(1874.68)}}{2(-989.925)}.$$
 
 Las raíces son -0.7755 y 2.4419 días. La primera queda fuera de [0,3] y no es el máximo buscado. La segunda está dentro del intervalo y $P''_3(t)=-1979.85t+1649.61$ da aproximadamente -3185.0249 (m³/s)/día², por lo que es un máximo.
 
-$$P_3(t^*)=-329.975(t^*)^3+824.805(t^*)^2+1874.68t^*+1072.99=5764.2986\text{ m³/s}.$$
+$$
+P_3(t^{\ast})=-329.975(t^{\ast})^3+824.805(t^{\ast})^2+1874.68t^{\ast}+1072.99=5764.2986\text{ m}^3/\text{s}.
+$$
 
 Con t* sin redondear, la parte decimal de los días multiplicada por 24 entrega 10.6061 h aproximadamente. El máximo estimado es el **24 de junio de 2023 a las 10:36 GMT**. Es una hora estimada, no medida directamente.
 
@@ -155,7 +157,24 @@ Con t* sin redondear, la parte decimal de los días multiplicada por 24 entrega 
 
 Para los nodos 1, 2 y 3 planteamos el sistema:
 
-$$\begin{pmatrix}1&1&1\\4&2&1\\9&3&1\end{pmatrix}\begin{pmatrix}a\\b\\c\end{pmatrix}=\begin{pmatrix}3442.50\\5481.77\\5210.95\end{pmatrix}.$$
+$$
+\begin{pmatrix}
+1 & 1 & 1 \\
+4 & 2 & 1 \\
+9 & 3 & 1
+\end{pmatrix}
+\begin{pmatrix}
+a \\
+b \\
+c
+\end{pmatrix}
+=
+\begin{pmatrix}
+3442.50 \\
+5481.77 \\
+5210.95
+\end{pmatrix}.
+$$
 
 Al restar ecuaciones consecutivas obtenemos 3a+b=2039.2700 y 5a+b=-270.8200. Luego a=-1155.0450, b=5504.4050 y c=-906.8600.
 
