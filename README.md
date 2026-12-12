@@ -63,5 +63,3 @@ Las consultas estuvieron relacionadas con:
 - La escritura de unidades de medida, porcentajes y notaciones del orden del error.
 - La organización y alineación de los cálculos de diferencias divididas para mostrar el procedimiento de forma más clara.
 - La creación de enlaces en Markdown para abrir los gráficos PNG guardados en la carpeta `results/` al hacer clic en su nombre.
-
-Al final del archivo [informe.md](informe.md), en la sección **Uso de ChatGPT**, se incluye una tabla con los prompts y sus respuestas, redactados a partir de las consultas de formato y notación matemática tratadas en el informe. 
