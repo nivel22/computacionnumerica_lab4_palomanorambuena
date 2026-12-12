@@ -79,7 +79,9 @@ Agregamos t = 57 h con P(57) = 102.2 mm. La tabla ampliada es:
 
 El valor de orden 5 sin redondear es 1/5832 mm/h⁵. Usamos el término siguiente del polinomio como estimación del error con signo:
 
-$$E_{est}(48)=f[39,42,45,51,54,57](48-39)(48-42)(48-45)(48-51)(48-54).$$
+$$
+E_{est}(48)=f[39,42,45,51,54,57]\cdot(48-39)(48-42)(48-45)(48-51)(48-54).
+$$
 
 $$E_{est}(48)=\frac{1}{5832}(9)(6)(3)(-3)(-6)=+0.5000\text{ mm}.$$
 
