@@ -371,8 +371,6 @@ Gráfico: [Lluvia por día](results/p5_lluvia_diaria.png).
 
 ## Prompts utilizados.
 
-Ejemplos de consultas sobre la escritura de símbolos y expresiones matemáticas en LaTeX y la creación de enlaces a gráficos en Markdown, organizados según el orden de aparición en el informe. Estas consultas son propuestas de registro, no una transcripción de conversaciones anteriores.
-
 | N° | Pregunta e inciso | Herramienta y modelo | Prompt textual | Qué usó de la respuesta | Cómo lo verificó |
 |---:|---|---|---|---|---|
 | 1 | 1.1 | ChatGPT (modelo no especificado) | estoy escribiendo la formula de diferencias divididas en markdown, como hago para poner la i abajo de la x y tambien los tres puntitos entre los valores? quiero que i+j quede completo abajo de la x. | `x_i`, `x_{i+j}` y `\ldots` para los índices y puntos suspensivos. | Comprobamos que los índices y puntos suspensivos se visualicen correctamente en la fórmula. |
