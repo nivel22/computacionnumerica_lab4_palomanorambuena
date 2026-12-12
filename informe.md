@@ -16,27 +16,29 @@ Trabajamos con los datos de lluvia acumulada de Talca y caudal medio diario del 
 
 Los nodos son 39, 42, 45, 51 y 54 h. No están separados todos por la misma distancia, por ejemplo entre 45 y 51 hay 6 h. Por eso usamos la fórmula general:
 
-$$f[x_i,\ldots,x_{i+j}]=\frac{f[x_{i+1},\ldots,x_{i+j}]-f[x_i,\ldots,x_{i+j-1}]}{x_{i+j}-x_i}.$$
+```math
+f[x_i,\ldots,x_{i+j}]=\frac{f[x_{i+1},\ldots,x_{i+j}]-f[x_i,\ldots,x_{i+j-1}]}{x_{i+j}-x_i}.
+```
 
 **Diferencia dividida de primer orden:**
 
-$$
+```math
 \begin{aligned}
 f[39,42]&=\frac{77.1-74.4}{42-39}\\
 &=\frac{2.7}{3}\\
 &=0.9000\ \text{mm/h}
 \end{aligned}
-$$
+```
 
 **Diferencia dividida de segundo orden:**
 
-$$
+```math
 \begin{aligned}
 f[39,42,45]&=\frac{\frac{78.4-77.1}{3}-0.9}{45-39}\\
 &=\frac{\frac{1.3}{3}-0.9}{6}\\
 &=-0.0778\ \text{mm/h}^2
 \end{aligned}
-$$
+```
 
 | t (h) | P(t) (mm) | Orden 1 (mm/h) | Orden 2 (mm/h²) | Orden 3 (mm/h³) | Orden 4 (mm/h⁴) |
 |---:|---:|---:|---:|---:|---:|
@@ -52,15 +54,21 @@ Para el último orden dividimos la diferencia de los dos valores de orden 3 por 
 
 La distancia a 39 es 9 h y a 54 es 6 h. Elegimos Newton regresivo porque 48 está más cerca del extremo derecho. Como los nodos no son equiespaciados, usamos diferencias divididas en orden inverso, no la fórmula de diferencias finitas con paso fijo.
 
-$$N(t)=96.8+\frac{31}{15}(t-54)+\frac{1}{270}(t-54)(t-51)-\frac{47}{3240}(t-54)(t-51)(t-45)-\frac{29}{12150}(t-54)(t-51)(t-45)(t-42).$$
+```math
+N(t)=96.8+\frac{31}{15}(t-54)+\frac{1}{270}(t-54)(t-51)-\frac{47}{3240}(t-54)(t-51)(t-45)-\frac{29}{12150}(t-54)(t-51)(t-45)(t-42).
+```
 
 Reemplazando t = 48:
 
-$$N(48)=96.8+\frac{31}{15}(-6)+\frac{1}{270}(-6)(-3)-\frac{47}{3240}(-6)(-3)(3)-\frac{29}{12150}(-6)(-3)(3)(6)=82.9100\text{ mm}.$$
+```math
+N(48)=96.8+\frac{31}{15}(-6)+\frac{1}{270}(-6)(-3)-\frac{47}{3240}(-6)(-3)(3)-\frac{29}{12150}(-6)(-3)(3)(6)=82.9100\text{ mm}.
+```
 
 Con Newton progresivo obtenemos:
 
-$$N(t)=74.4+0.9(t-39)-\frac{7}{90}(t-39)(t-42)+\frac{23}{1080}(t-39)(t-42)(t-45)-\frac{29}{12150}(t-39)(t-42)(t-45)(t-51).$$
+```math
+N(t)=74.4+0.9(t-39)-\frac{7}{90}(t-39)(t-42)+\frac{23}{1080}(t-39)(t-42)(t-45)-\frac{29}{12150}(t-39)(t-42)(t-45)(t-51).
+```
 
 Obtenemos los mismos 82.9100 mm porque el polinomio interpolante es único. Es interpolación porque 48 está dentro de [39,54].
 
@@ -79,11 +87,13 @@ Agregamos t = 57 h con P(57) = 102.2 mm. La tabla ampliada es:
 
 El valor de orden 5 sin redondear es 1/5832 mm/h⁵. Usamos el término siguiente del polinomio como estimación del error con signo:
 
-$$
+```math
 E_{est}(48)=f[39,42,45,51,54,57]\cdot(48-39)(48-42)(48-45)(48-51)(48-54).
-$$
+```
 
-$$E_{est}(48)=\frac{1}{5832}(9)(6)(3)(-3)(-6)=+0.5000\text{ mm}.$$
+```math
+E_{est}(48)=\frac{1}{5832}(9)(6)(3)(-3)(-6)=+0.5000\text{ mm}.
+```
 
 Este valor estima el error, pero no garantiza una cota.
 
@@ -107,7 +117,27 @@ Usamos el tiempo en días desde el 22 de junio de 2023 a las 00:00 GMT.
 
 Con los nodos 0, 1, 2 y 3 se tiene $P_3(t)=a_3t^3+a_2t^2+a_1t+a_0$.
 
-$$\begin{pmatrix}0&0&0&1\\1&1&1&1\\8&4&2&1\\27&9&3&1\end{pmatrix}\begin{pmatrix}a_3\\a_2\\a_1\\a_0\end{pmatrix}=\begin{pmatrix}1072.99\\3442.50\\5481.77\\5210.95\end{pmatrix}.$$
+```math
+\begin{pmatrix}
+0 & 0 & 0 & 1 \\
+1 & 1 & 1 & 1 \\
+8 & 4 & 2 & 1 \\
+27 & 9 & 3 & 1
+\end{pmatrix}
+\begin{pmatrix}
+a_3 \\
+a_2 \\
+a_1 \\
+a_0
+\end{pmatrix}
+=
+\begin{pmatrix}
+1072.99 \\
+3442.50 \\
+5481.77 \\
+5210.95
+\end{pmatrix}.
+```
 
 De la primera fila, a₀ = 1072.9900. Restando este valor a las otras ecuaciones quedan:
 
@@ -117,39 +147,53 @@ De la primera fila, a₀ = 1072.9900. Restando este valor a las otras ecuaciones
 
 Restando dos veces la primera ecuación a la segunda, y tres veces la primera a la tercera, quedan 6a₃ + 2a₂ = -330.2400 y 24a₃ + 6a₂ = -2970.5700. Al restar tres veces la primera de estas a la segunda se obtiene 6a₃ = -1979.8500. Por sustitución a₃ = -329.9750, a₂ = 824.8050 y a₁ = 1874.6800.
 
-$$P_3(t)=-329.9750t^3+824.8050t^2+1874.6800t+1072.9900.$$
+```math
+P_3(t)=-329.9750t^3+824.8050t^2+1874.6800t+1072.9900.
+```
 
 Obtenemos el caudal en m³/s mediante eliminación de Gauss.
 
 ### 2.2 Forma de Lagrange
 
-$$L(t)=\sum_{i=0}^3 Q(t_i)\prod_{j\ne i}\frac{t-t_j}{t_i-t_j}.$$
+```math
+L(t)=\sum_{i=0}^3 Q(t_i)\prod_{j\ne i}\frac{t-t_j}{t_i-t_j}.
+```
 
 Reemplazando los cuatro nodos:
 
-$$L(t)=1072.99\frac{(t-1)(t-2)(t-3)}{-6}+3442.50\frac{t(t-2)(t-3)}{2}+5481.77\frac{t(t-1)(t-3)}{-2}+5210.95\frac{t(t-1)(t-2)}{6}.$$
+```math
+L(t)=1072.99\frac{(t-1)(t-2)(t-3)}{-6}+3442.50\frac{t(t-2)(t-3)}{2}+5481.77\frac{t(t-1)(t-3)}{-2}+5210.95\frac{t(t-1)(t-2)}{6}.
+```
 
 Para t = 2.5 las bases son 0.0625, -0.3125, 0.9375 y 0.3125. Entonces:
 
-$$L(2.5)=1072.99(0.0625)+3442.50(-0.3125)+5481.77(0.9375)+5210.95(0.3125)=5758.8619\text{ m³/s}.$$
+```math
+L(2.5)=1072.99(0.0625)+3442.50(-0.3125)+5481.77(0.9375)+5210.95(0.3125)=5758.8619\text{ m³/s}.
+```
 
-$$P_3(2.5)=-329.975(2.5)^3+824.805(2.5)^2+1874.68(2.5)+1072.99=5758.8619\text{ m³/s}.$$
+```math
+P_3(2.5)=-329.975(2.5)^3+824.805(2.5)^2+1874.68(2.5)+1072.99=5758.8619\text{ m³/s}.
+```
 
 Ambas formas entregan el mismo valor, como corresponde al mismo polinomio interpolante.
 
 ### 2.3 Máximo del polinomio de grado 3
 
-$$P'_3(t)=-989.9250t^2+1649.6100t+1874.6800.$$
+```math
+P'_3(t)=-989.9250t^2+1649.6100t+1874.6800.
+```
 
 Igualamos a cero y usamos la fórmula general:
 
-$$t=\frac{-1649.61\pm\sqrt{1649.61^2-4(-989.925)(1874.68)}}{2(-989.925)}.$$
+```math
+t=\frac{-1649.61\pm\sqrt{1649.61^2-4(-989.925)(1874.68)}}{2(-989.925)}.
+```
 
 Las raíces son -0.7755 y 2.4419 días. La primera queda fuera de [0,3] y no es el máximo buscado. La segunda está dentro del intervalo y $P''_3(t)=-1979.85t+1649.61$ da aproximadamente -3185.0249 (m³/s)/día², por lo que es un máximo.
 
-$$
+```math
 P_3(t^{\ast})=-329.975(t^{\ast})^3+824.805(t^{\ast})^2+1874.68t^{\ast}+1072.99=5764.2986\text{ m}^3/\text{s}.
-$$
+```
 
 Con t* sin redondear, la parte decimal de los días multiplicada por 24 entrega 10.6061 h aproximadamente. El máximo estimado es el **24 de junio de 2023 a las 10:36 GMT**. Es una hora estimada, no medida directamente.
 
@@ -157,7 +201,7 @@ Con t* sin redondear, la parte decimal de los días multiplicada por 24 entrega 
 
 Para los nodos 1, 2 y 3 planteamos el sistema:
 
-$$
+```math
 \begin{pmatrix}
 1 & 1 & 1 \\
 4 & 2 & 1 \\
@@ -174,13 +218,17 @@ c
 5481.77 \\
 5210.95
 \end{pmatrix}.
-$$
+```
 
 Al restar ecuaciones consecutivas obtenemos 3a+b=2039.2700 y 5a+b=-270.8200. Luego a=-1155.0450, b=5504.4050 y c=-906.8600.
 
-$$P_2(t)=-1155.0450t^2+5504.4050t-906.8600.$$
+```math
+P_2(t)=-1155.0450t^2+5504.4050t-906.8600.
+```
 
-$$P'_2(t)=-2310.0900t+5504.4050=0\Rightarrow t^*=5504.4050/2310.0900=2.3828\text{ días}.$$
+```math
+P'_2(t)=-2310.0900t+5504.4050=0\Rightarrow t^{\ast}=5504.4050/2310.0900=2.3828\text{ días}.
+```
 
 Como la segunda derivada es -2310.0900 (m³/s)/día², se trata de un máximo. Al reemplazar la raíz sin redondear en P₂ obtenemos 5650.9958 m³/s.
 
@@ -199,7 +247,9 @@ Gráfico: [Comparación de máximos](results/p2_peaks.png).
 
 La fórmula central de tres puntos es:
 
-$$P'(t)\approx\frac{P(t+h)-P(t-h)}{2h}.$$
+```math
+P'(t)\approx\frac{P(t+h)-P(t-h)}{2h}.
+```
 
 Con h = 3 h, el denominador es 6 h.
 
@@ -217,7 +267,9 @@ La intensidad mayor entre los puntos pedidos ocurre en t = 78 h, el 25 de junio 
 
 Con P(77) = 141.5 y P(79) = 148.7:
 
-$$P'(78)\approx(148.7-141.5)/(2\times1)=3.6000\text{ mm/h}.$$
+```math
+P'(78)\approx(148.7-141.5)/(2\times1)=3.6000\text{ mm/h}.
+```
 
 La diferencia es 4.5000 - 3.6000 = 0.9000 mm/h. Consideramos mejor el paso de 1 h porque usa una ventana de 2 horas en vez de 6. El error es de orden O(h²) si la función es suave, pero con datos de lluvia no podemos garantizar la exactitud.
 
@@ -225,7 +277,9 @@ La diferencia es 4.5000 - 3.6000 = 0.9000 mm/h. Consideramos mejor el paso de 1 
 
 El área de Talca es 232 km² = 232000000 m². La intensidad máxima de 4.5000 mm/h equivale a 0.0045 m/h.
 
-$$V/h=4.5\times0.001\times232000000=1044000.0000\text{ m³/h}.$$
+```math
+V/h=4.5\times0.001\times232000000=1044000.0000\text{ m³/h}.
+```
 
 Este sería el volumen por hora si la intensidad fuera igual en toda la comuna, lo que es una simplificación.
 
@@ -233,7 +287,9 @@ Este sería el volumen por hora si la intensidad fuera igual en toda la comuna, 
 
 Aplicamos la misma fórmula con h = 1 día:
 
-$$Q'(t)\approx\frac{Q(t+1)-Q(t-1)}{2}.$$
+```math
+Q'(t)\approx\frac{Q(t+1)-Q(t-1)}{2}.
+```
 
 | t (días) | Reemplazo ((m³/s)/día) | Q'(t) ((m³/s)/día) |
 |---:|---|---:|
@@ -255,7 +311,9 @@ Usamos los 13 nodos de t = 0 a t = 12. Como el caudal está en m³/s, convertimo
 
 ### 4.1 Trapecio
 
-$$V_i=\frac{h}{2}(Q_i+Q_{i+1}).$$
+```math
+V_i=\frac{h}{2}(Q_i+Q_{i+1}).
+```
 
 En Mm³, cada suma ponderada de la tabla se multiplica por (86400/2) / 1000000.
 
@@ -278,7 +336,9 @@ Sumando los bloques obtenemos **2652.2549 Mm³**. Aproximamos cada tramo mediant
 
 ### 4.2 Simpson 1/3
 
-$$V_i=\frac{h}{3}(Q_i+4Q_{i+1}+Q_{i+2}).$$
+```math
+V_i=\frac{h}{3}(Q_i+4Q_{i+1}+Q_{i+2}).
+```
 
 En Mm³, cada suma ponderada de la tabla se multiplica por (86400/3) / 1000000.
 
@@ -295,7 +355,9 @@ Sumando los bloques obtenemos **2666.1292 Mm³**. Aproximamos cada bloque de dos
 
 ### 4.3 Simpson 3/8
 
-$$V_i=\frac{3h}{8}(Q_i+3Q_{i+1}+3Q_{i+2}+Q_{i+3}).$$
+```math
+V_i=\frac{3h}{8}(Q_i+3Q_{i+1}+3Q_{i+2}+Q_{i+3}).
+```
 
 En Mm³, cada suma ponderada de la tabla se multiplica por (3*86400/8) / 1000000.
 
@@ -310,7 +372,9 @@ Sumando los bloques obtenemos **2666.2148 Mm³**. Usamos bloques de tres tramos 
 
 ### 4.4 Newton-Cotes n=4
 
-$$V_i=\frac{2h}{45}(7Q_i+32Q_{i+1}+12Q_{i+2}+32Q_{i+3}+7Q_{i+4}).$$
+```math
+V_i=\frac{2h}{45}(7Q_i+32Q_{i+1}+12Q_{i+2}+32Q_{i+3}+7Q_{i+4}).
+```
 
 En Mm³, cada suma ponderada de la tabla se multiplica por (2*86400/45) / 1000000.
 
@@ -333,11 +397,17 @@ Sumando los bloques obtenemos **2659.9633 Mm³**. Usamos cinco nodos en cada blo
 
 Sin temporal consideramos un caudal constante de 268.15 m³/s durante 12 días.
 
-$$V_{base}=268.15\times12\times86400/1000000=278.0179\text{ Mm³}.$$
+```math
+V_{base}=268.15\times12\times86400/1000000=278.0179\text{ Mm³}.
+```
 
-$$V_{exceso}=V_{Simpson}-V_{base}=2666.1292-278.0179=2388.1113\text{ Mm³}.$$
+```math
+V_{exceso}=V_{Simpson}-V_{base}=2666.1292-278.0179=2388.1113\text{ Mm³}.
+```
 
-$$\text{Porcentaje}=\frac{2388.1113}{1544}\times100=154.6704\%.$$
+```math
+\text{Porcentaje}=\frac{2388.1113}{1544}\times100=154.6704\%.
+```
 
 El exceso equivale a más de una vez y media la capacidad de Colbún.
 
@@ -349,9 +419,13 @@ Gráfico: [Volúmenes por método](results/p4_volumenes.png).
 
 P(96) = 155.8 mm y P(0) = 0 mm. El área es 232 km² = 232000000 m². Convertimos la lluvia a metros antes de multiplicar por el área.
 
-$$V=(155.8-0)\times0.001\times232000000=36145600.0000\text{ m³}.$$
+```math
+V=(155.8-0)\times0.001\times232000000=36145600.0000\text{ m³}.
+```
 
-$$\text{Piscinas}=36145600/2500=14458.2400\text{ piscinas}.$$
+```math
+\text{Piscinas}=36145600/2500=14458.2400\text{ piscinas}.
+```
 
 Es el volumen aproximado sobre toda Talca, suponiendo que el registro representa a toda la comuna.
 
@@ -370,7 +444,9 @@ El dato real reduce la lluvia del 23 en 0.5100 mm y aumenta la del 24 en 0.5100 
 
 Si i(t) = P'(t), al integrar la intensidad de lluvia se recupera el cambio en la lluvia acumulada:
 
-$$\int_0^{96}i(t)\,dt=P(96)-P(0)=155.8-0=155.8000\text{ mm}.$$
+```math
+\int_0^{96}i(t)\,dt=P(96)-P(0)=155.8-0=155.8000\text{ mm}.
+```
 
 Por el Teorema Fundamental del Cálculo, integrar la derivada recupera el cambio acumulado si la función es suficientemente regular. En P3 derivamos la lluvia para hallar intensidad y en P4 integramos el caudal para hallar volumen.
 
